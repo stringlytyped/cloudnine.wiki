@@ -38,6 +38,10 @@ bundle install
 
 If you get an error about "bundle" not being a command, you'll need to run `gem install bundler` and try again.
 
-## 6. Run the application
+## 6. Copy the master.key file
+
+Rails stores secrets like API keys in the encrypted `config/credentials.yml.enc` file. The key used to decrypt this file is stored in `config/master.key` but this file isn't committed into source control (doing so would defeat the point of encrypting the credentials file). So, to enable your local project to communicate with Spotify and other API providers, you will need to ask one of the other team members to send you this `master.key` file and copy it to the `config` directory.
+
+## 7. Run the application
 
 To test that everything works, run `rails server` and navigate to http://localhost:3000 in your browser.
